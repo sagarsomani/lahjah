@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
 
-class Search extends StatelessWidget {
-  const Search({super.key});
+/// SEARCH WIDGET
+/// Pass [onChanged] callback to filter content in the parent screen.
+class Search extends StatefulWidget {
+  final ValueChanged<String>? onChanged;
 
+  const Search({super.key, this.onChanged});
+
+  @override
+  State<Search> createState() => _SearchState();
+}
+
+class _SearchState extends State<Search> {
   @override
   Widget build(BuildContext context) {
     return TextField(
       textInputAction: TextInputAction.search,
+      onChanged: widget.onChanged,
       decoration: InputDecoration(
         fillColor: Colors.grey.shade200,
         filled: true,

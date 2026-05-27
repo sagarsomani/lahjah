@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'select_role_screen.dart';
+import 'package:lahjah_app/features/auth/presentation/screens/sign_in_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -14,13 +14,16 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     _moveToNextScreen();
   }
+
   Future<void> _moveToNextScreen() async {
     await Future.delayed(const Duration(seconds: 2));
-    Navigator.pushReplacementNamed(context, SelectRoleScreen.name);
+    // ignore: use_build_context_synchronously
+    Navigator.pushReplacementNamed(context, SignInScreen.name);
   }
+
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
       body: Stack(
         children: [
           Positioned.fill(
@@ -29,9 +32,7 @@ class _SplashScreenState extends State<SplashScreen> {
               fit: BoxFit.cover,
             ),
           ),
-          const Center(
-            child: CircularProgressIndicator(),
-          ),
+          const Center(child: CircularProgressIndicator()),
         ],
       ),
     );

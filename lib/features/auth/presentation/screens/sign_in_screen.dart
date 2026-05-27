@@ -1,16 +1,16 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:lahjah_app/features/Home/presentation/screens/home_screen.dart';
+import 'package:lahjah_app/features/auth/presentation/screens/select_role_screen.dart';
 import 'package:lahjah_app/features/auth/presentation/screens/sign_up_screen.dart';
-import 'package:lahjah_app/shared/presentation/screens/main_nav_holder_screen.dart';
 
 import '../../../booking/presentation/screens/checkout_screen.dart';
+
 class SignInScreen extends StatefulWidget {
-  const SignInScreen ({super.key});
+  const SignInScreen({super.key});
   static const String name = '/sign_in';
 
   @override
-  State<SignInScreen > createState() => _SignInScreenState();
+  State<SignInScreen> createState() => _SignInScreenState();
 }
 
 class _SignInScreenState extends State<SignInScreen> {
@@ -36,9 +36,9 @@ class _SignInScreenState extends State<SignInScreen> {
 
     setState(() => isLoading = false);
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Login Successful")),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text("Login Successful")));
   }
 
   @override
@@ -57,10 +57,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 children: [
                   const SizedBox(height: 40),
 
-                  Text(
-                    "Welcome Back!",
-                    style: theme.textTheme.titleLarge,
-                  ),
+                  Text("Welcome Back!", style: theme.textTheme.titleLarge),
 
                   const SizedBox(height: 8),
 
@@ -105,9 +102,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       prefixIcon: const Icon(Icons.lock_outline),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          isObscure
-                              ? Icons.visibility
-                              : Icons.visibility_off,
+                          isObscure ? Icons.visibility : Icons.visibility_off,
                         ),
                         onPressed: () {
                           setState(() {
@@ -137,9 +132,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       onPressed: () {},
                       child: Text(
                         "Forgot Password?",
-                        style: TextStyle(
-                          color: theme.colorScheme.primary,
-                        ),
+                        style: TextStyle(color: theme.colorScheme.primary),
                       ),
                     ),
                   ),
@@ -151,13 +144,19 @@ class _SignInScreenState extends State<SignInScreen> {
                     width: double.infinity,
                     height: 55,
                     child: FilledButton(
-                      onPressed: _onTapSignInButton,
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SelectRoleScreen(),
+                          ),
+                        );
+                      },
                       child: isLoading
                           ? const CircularProgressIndicator()
                           : const Text('Log In'),
                     ),
                   ),
-
                   const SizedBox(height: 20),
 
                   Row(
@@ -174,27 +173,31 @@ class _SignInScreenState extends State<SignInScreen> {
                   const SizedBox(height: 20),
 
                   /// GOOGLE BUTTON
-                  Container(
-                    height: 55,
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset(
-                          "assets/images/google.png",
-                          height: 20,
-                        ),
-                        const SizedBox(width: 10),
-                        const Text(
-                          "Continue with Google",
-                          style: TextStyle(fontSize: 16),
-                        ),
-                      ],
+                  GestureDetector(
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Google Sign In")),
+                      );
+                    },
+                    child: Container(
+                      height: 55,
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset("assets/images/google.png", height: 20),
+                          const SizedBox(width: 10),
+                          const Text(
+                            "Continue with Google",
+                            style: TextStyle(fontSize: 16),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
 
@@ -215,10 +218,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             ),
                             recognizer: TapGestureRecognizer()
                               ..onTap = () {
-                                Navigator.pushNamed(
-                                  context,
-                                  SignUpScreen.name,
-                                );
+                                Navigator.pushNamed(context, SignUpScreen.name);
                               },
                           ),
                         ],
@@ -236,14 +236,9 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
- void _onTapSignInButton() async {
+  void _onTapSignInButton() async {
     if (_formKey.currentState!.validate()) {
-
-
-      Navigator.pushNamed(
-        context,
-        CheckoutScreen.name,
-      );
+      Navigator.pushNamed(context, CheckoutScreen.name);
     }
   }
 
@@ -255,10 +250,7 @@ class _SignInScreenState extends State<SignInScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Center(
-        child: Text(text),
-      ),
+      child: Center(child: Text(text)),
     );
   }
 }
-
